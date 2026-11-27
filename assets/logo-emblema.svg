@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="260" viewBox="0 0 260 260" fill="none">
+  <defs>
+    <linearGradient id="bgEmblem" x1="20" y1="20" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14110f"/>
+      <stop offset="100%" stop-color="#281d15"/>
+    </linearGradient>
+    <linearGradient id="copperGold" x1="36" y1="36" x2="224" y2="224" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f0be7d"/>
+      <stop offset="55%" stop-color="#c8853b"/>
+      <stop offset="100%" stop-color="#8f541e"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="130" cy="130" r="118" fill="url(#bgEmblem)" stroke="url(#copperGold)" stroke-width="3.5"/>
+  <circle cx="130" cy="130" r="107" stroke="#f0be7d" stroke-opacity="0.28" stroke-width="1"/>
+
+  <!-- Arco de horno de piedra / bahía -->
+  <path d="M66 172V122C66 86 94 62 130 62C166 62 194 86 194 122V172" stroke="url(#copperGold)" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Líneas de fuego / parrilla -->
+  <path d="M98 148C94 134 104 124 102 110" stroke="#f0be7d" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M130 152C125 135 136 121 130 102" stroke="#f0be7d" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M162 148C158 134 168 124 166 110" stroke="#f0be7d" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- Base de parrilla -->
+  <line x1="76" y1="162" x2="184" y2="162" stroke="#f0be7d" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Tipografía limpia -->
+  <text x="130" y="194" text-anchor="middle" fill="#fff8ef" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700" letter-spacing="4">LOMA 42</text>
+  <text x="130" y="214" text-anchor="middle" fill="#f0be7d" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" letter-spacing="3.5">BAHÍA · NAYARIT</text>
+</svg>

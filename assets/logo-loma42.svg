@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="110" viewBox="0 0 320 110" fill="none">
+  <!-- Sello geométrico abierto -->
+  <rect x="6" y="14" width="82" height="82" rx="4" stroke="#8c3b19" stroke-width="2.2"/>
+  <path d="M22 44C32 34 42 54 52 44C62 34 72 54 74 44" stroke="#1b4d5c" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M22 64C34 52 46 76 58 64C66 56 72 62 74 64" stroke="#8c3b19" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- Marca editorial -->
+  <text x="104" y="54" fill="#181512" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="400" letter-spacing="4">LOMA 42</text>
+  <line x1="104" y1="65" x2="296" y2="65" stroke="#8c3b19" stroke-opacity="0.45" stroke-width="1.2"/>
+  <text x="105" y="86" fill="#1b4d5c" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="3.2">BAHÍA · NUEVO NAYARIT</text>
+</svg>

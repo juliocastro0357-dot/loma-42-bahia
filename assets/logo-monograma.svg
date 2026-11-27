@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" fill="none">
+  <defs>
+    <linearGradient id="monoBg" x1="24" y1="24" x2="216" y2="216" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#171310"/>
+      <stop offset="100%" stop-color="#261c14"/>
+    </linearGradient>
+    <linearGradient id="monoGold" x1="40" y1="40" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f3c486"/>
+      <stop offset="100%" stop-color="#be7b34"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="18" y="18" width="204" height="204" rx="44" fill="url(#monoBg)" stroke="url(#monoGold)" stroke-width="3"/>
+  <rect x="28" y="28" width="184" height="184" rx="36" stroke="#f3c486" stroke-opacity="0.22" stroke-width="1"/>
+
+  <text x="120" y="108" text-anchor="middle" fill="#f3c486" font-family="Georgia, 'Times New Roman', serif" font-size="20" font-weight="700" letter-spacing="5">LOMA</text>
+  <text x="120" y="156" text-anchor="middle" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-size="56" font-weight="700" letter-spacing="3">42</text>
+  <line x1="72" y1="174" x2="168" y2="174" stroke="#f3c486" stroke-opacity="0.65" stroke-width="1.5"/>
+  <text x="120" y="194" text-anchor="middle" fill="#e6cfa9" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="600" letter-spacing="3">BAHÍA</text>
+</svg>

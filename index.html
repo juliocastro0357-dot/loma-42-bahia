@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOMA 42 BAHÍA — Cocina de Bahía, Parrilla y Horno</title>
+  <meta name="description" content="LOMA 42 BAHÍA en Blvd. Nuevo Vallarta 4-Int. 2, Plaza San Carlos, Nuevo Nayarit. Carta editorial de mar, parrilla, horno de piedra, huerto y reservaciones." />
+  <style>
+    :root {
+      --paper: #f6f1ea;
+      --paper-2: #ede5d8;
+      --ink: #181512;
+      --sub: #594f46;
+      --terracotta: #8c3b19;
+      --ocean: #1b4d5c;
+      --rule: #d5cab8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .layout {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      min-height: 100vh;
+    }
+
+    /* Columna izquierda editorial fija */
+    .sidebar {
+      border-right: 1px solid var(--rule);
+      padding: 36px 28px;
+      background: var(--paper-2);
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .sidebar img {
+      width: 100%;
+      max-width: 215px;
+      height: auto;
+      display: block;
+      margin-bottom: 18px;
+    }
+    .side-meta {
+      font-size: 0.84rem;
+      color: var(--sub);
+      border-top: 1px solid var(--rule);
+      padding-top: 14px;
+      margin-bottom: 18px;
+    }
+    .side-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .side-nav a {
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--rule);
+      color: var(--ink);
+    }
+    .side-nav a:hover { color: var(--terracotta); }
+    .side-cta {
+      display: block;
+      text-align: center;
+      background: var(--terracotta);
+      color: #fff;
+      padding: 11px 14px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .side-cta:hover { background: var(--ocean); }
+
+    /* Columna principal tipo revista */
+    .main { padding: 44px 48px 72px; }
+
+    .masthead {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 28px;
+      margin-bottom: 40px;
+    }
+    .kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ocean);
+      margin-bottom: 10px;
+    }
+    .masthead h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      font-size: clamp(2.4rem, 4.8vw, 3.8rem);
+      line-height: 1.05;
+      margin-bottom: 16px;
+    }
+    .lead {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.15rem;
+      color: var(--sub);
+      max-width: 720px;
+    }
+    .stats-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
+      font-size: 0.86rem;
+      color: var(--sub);
+    }
+    .stats-strip strong { color: var(--ink); }
+
+    .chapter { margin-bottom: 48px; }
+    .chapter-title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 8px;
+      margin-bottom: 18px;
+    }
+    .chapter-title h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      font-size: 1.65rem;
+    }
+    .chapter-title span {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--terracotta);
+      font-weight: 700;
+    }
+
+    .menu-table {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 36px;
+    }
+    .row-item {
+      padding: 13px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .row-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+    .row-price {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--terracotta);
+      white-space: nowrap;
+    }
+    .row-desc {
+      font-size: 0.86rem;
+      color: var(--sub);
+      margin-top: 3px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+    .form-editorial label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 5px;
+      color: var(--sub);
+    }
+    .form-editorial input,
+    .form-editorial select,
+    .form-editorial textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--ink);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.94rem;
+      margin-bottom: 14px;
+    }
+    .btn-editorial {
+      background: var(--ink);
+      color: var(--paper);
+      border: 0;
+      padding: 12px 20px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .btn-editorial:hover { background: var(--terracotta); }
+
+    .address-block p { margin-bottom: 10px; font-size: 0.94rem; color: var(--sub); }
+    .address-block strong { color: var(--ink); }
+    .map-frame {
+      margin-top: 14px;
+      border: 1px solid var(--ink);
+      height: 210px;
+    }
+    .map-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+    @media (max-width: 920px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--rule); }
+      .main { padding: 32px 22px 56px; }
+      .menu-table, .two-col { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div>
+        <a href="#top">
+          <img src="./assets/logo-loma42.svg" alt="LOMA 42 BAHÍA" />
+        </a>
+        <div class="side-meta">
+          Blvd. Nuevo Vallarta 4-Int. 2<br />
+          Plaza San Carlos, Nuevo Nayarit<br />
+          Abierto · Cierra 11:00 p.m.<br />
+          Tel. <a href="tel:+523222897886"><strong>322 289 7886</strong></a>
+        </div>
+        <nav class="side-nav">
+          <a href="#mar-parrilla">01 · Mar y Parrilla</a>
+          <a href="#horno-huerto">02 · Horno, Cortes y Pasta</a>
+          <a href="#reservas">03 · Reservaciones y Mapa</a>
+        </nav>
+      </div>
+      <a class="side-cta" href="https://wa.me/523222897886?text=Hola%20LOMA%2042%20BAH%C3%8DA%2C%20quisiera%20reservar%20mesa." target="_blank" rel="noopener">Reservar por WhatsApp</a>
+    </aside>
+
+    <main class="main" id="top">
+      <header class="masthead">
+        <div class="kicker">Plaza San Carlos · Nuevo Nayarit</div>
+        <h1>Loma 42 Bahía</h1>
+        <p class="lead">
+          Cocina ecléctica con influencias del Pacífico, parrilla, horno de piedra, vegetales de huerto propio y mixología en un ambiente relajado frente a la bahía.
+        </p>
+        <div class="stats-strip">
+          <div><strong>4.6 ★</strong> (741 opiniones en Google)</div>
+          <div><strong>$300–800</strong> por persona</div>
+          <div><strong>Terraza</strong> · Cócteles · Opciones vegetarianas</div>
+        </div>
+      </header>
+
+      <section class="chapter" id="mar-parrilla">
+        <div class="chapter-title">
+          <h2>Mar y Parrilla</h2>
+          <span>Entradas y fuego</span>
+        </div>
+        <div class="menu-table">
+          <div class="row-item">
+            <div class="row-head"><span>Camarones Crujientes a la Cucaracha (250g)</span><span class="row-price">MXN 265</span></div>
+            <p class="row-desc">Camarones dorados con carácter especiado.</p>
+          </div>
+          <div class="row-item">
+            <div class="row-head"><span>Tacos de Pork Belly Crujiente (3 pzas)</span><span class="row-price">MXN 265</span></div>
+            <p class="row-desc">Pork belly crujiente servido en tortilla.</p>
+          </div>
+          <div class="row-item">
+            <div class="row-head"><span>Ostión a la Parrilla</span><span class="row-price">MXN 265</span></div>
+            <p class="row-desc">Ostiones abiertos y sellados al calor de la parrilla.</p>
+          </div>
+          <div class="row-item">
+            <div class="row-head"><span>Tiradito de Pesca del Día (150g)</span><span class="row-price">MXN 287</span></div>
+            <p class="row-desc">Corte fresco del día con perfil cítrico.</p>
+          </div>
+          <div class="row-item">
+            <div class="row-head"><span>Classic Wood-Fired Octopus</span><span class="row-price">MXN 295</span></div>
+            <p class="row-desc">Pulpo preparado al horno de leña.</p>
+          </div>
+          <div class="row-item">
+            <div class="row-head"><span>El Clásico Pulpo a la Leña (200g)</span><span class="row-price">MXN 485</span></div>
+            <p class="row-desc">Porción de 200g con aroma a leña.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter" id="horno-huerto">
+        <div class="chapter-title">
+          <h2>Horno, Cortes y Pasta</h2>
+          <span>Especialidades de la casa</span>
+        </div>
+        <div class="menu-table">
+          <div class="row-item">
+            <div class="row-head"><span>Papas Fritas Trufadas (350g)</span><span class="row-price">MXN 215</span></div>
+            <p class="row-desc">Papas crujientes con aceite de trufa.</p>
+          </div>
+          <div class="row-item">
+            <div class="row-head"><span>Hamburguesa Chingona (200g)</span><span class="row-price">MXN 315</span></div>
+            <p class="row-desc">Carne de 200g a la parrilla con complementos de la casa.</p>
+          </div>
+          <div class="row-item">
+            <div class="row-head"><span>La Pasta de Pastas (350g)</span><span class="row-price">MXN 385</span></div>
+            <p class="row-desc">Pasta al estilo de la casa, abundante y reconfortante.</p>
+          </div>
+          <div class="row-item">
+            <div class="row-head"><span>Rib Eye (400g)</span><span class="row-price">MXN 795</span></div>
+            <p class="row-desc">Corte de 400g cocinado a la parrilla.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter" id="reservas">
+        <div class="chapter-title">
+          <h2>Reservaciones y Ubicación</h2>
+          <span>Abierto hasta las 11 p.m.</span>
+        </div>
+        <div class="two-col">
+          <form class="form-editorial" id="formLomaEditorial">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" type="text" required placeholder="Tu nombre" />
+
+            <label for="personas">Personas</label>
+            <select id="personas">
+              <option>2 personas</option>
+              <option>4 personas</option>
+              <option>6 personas</option>
+              <option>Mesa de grupo</option>
+            </select>
+
+            <label for="comentario">Hora o preferencia de mesa</label>
+            <textarea id="comentario" rows="3" required placeholder="Ej. Hoy a las 8:00 p.m., zona exterior o cócteles..."></textarea>
+
+            <button class="btn-editorial" type="submit">Enviar por WhatsApp</button>
+          </form>
+
+          <div class="address-block">
+            <p><strong>Dirección:</strong> Blvd. Nuevo Vallarta 4-Int. 2, Plaza San Carlos, 63735 Nuevo Nayarit, Nay.</p>
+            <p><strong>Teléfono:</strong> <a href="tel:+523222897886">322 289 7886</a></p>
+            <p><strong>Horario:</strong> Abierto · Cierra a las 11:00 p.m.</p>
+            <div class="map-frame">
+              <iframe
+                title="Ubicación LOMA 42 BAHÍA"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps?q=Blvd.+Nuevo+Vallarta+4,+Plaza+San+Carlos,+63735+Nuevo+Nayarit,+Nay.&output=embed">
+              </iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById("formLomaEditorial").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const nombre = document.getElementById("nombre").value.trim();
+      const personas = document.getElementById("personas").value;
+      const comentario = document.getElementById("comentario").value.trim();
+      const txt = `Hola *LOMA 42 BAHÍA* (Nuevo Nayarit):\n• Nombre: ${nombre}\n• Personas: ${personas}\n• Detalles: ${comentario}`;
+      window.open("https://wa.me/523222897886?text=" + encodeURIComponent(txt), "_blank", "noopener");
+    });
+  </script>
+</body>
+</html>
